@@ -393,12 +393,12 @@
             <div class="flex items-center justify-between mb-1.5">
                 <span class="text-[11px] font-bold text-[#f5c84c] tracking-wider">🎒 聖誕戰利品背包</span>
                 <div class="flex items-center gap-2">
-                    <span class="text-[10px] text-amber-100/40">© 聖誕老人的試煉</span>
-                    <!-- 隱密設定按鈕 -->
-                    <button onclick="openSettingsModal()" class="text-[10px] text-white/35 hover:text-white/80 transition px-1.5 py-0.5 rounded bg-white/5">
-                        ⚙ 設定
-                    </button>
-                </div>
+    <!-- 底部固定戰利品背包欄 & 頁尾標題 -->
+    <footer class="fixed bottom-0 inset-x-0 z-30 bg-[#081a14]/95 backdrop-blur-md border-t border-[#f5c84c]/30 px-4 py-2.5">
+        <div class="max-w-md mx-auto">
+            <div class="flex items-center justify-between mb-1.5">
+                <span class="text-[11px] font-bold text-[#f5c84c] tracking-wider">🎒 聖誕戰利品背包</span>
+                <span class="text-[10px] text-amber-100/40">© 聖誕老人的試煉</span>
             </div>
             <div class="grid grid-cols-2 gap-3">
                 <!-- 格子 1：巧克力 (僅顯示圖示，不顯示文字) -->
@@ -458,72 +458,7 @@
         </div>
     </div>
 
-    <!-- ==================== 彈窗 4：出題者小幫手設定面板 ==================== -->
-    <div id="settings-modal" class="hidden fixed inset-0 z-50 bg-black/85 backdrop-blur-md flex items-center justify-center p-4 overflow-y-auto">
-        <div class="bg-[#0f2e24] border-2 border-[#f5c84c] rounded-3xl p-5 max-w-sm w-full space-y-4 shadow-2xl my-auto">
-            <div class="flex justify-between items-center border-b border-[#f5c84c]/30 pb-2">
-                <h3 class="text-base font-black text-[#f5c84c]">⚙ 聖誕老人的試煉 • 出題者秘密設定面板</h3>
-                <button onclick="closeSettingsModal()" class="text-gray-400 hover:text-white text-lg font-bold">✕</button>
-            </div>
-            
-            <p class="text-xs text-amber-100/80 leading-relaxed">
-                在此設定第二關正確答案與第三關結束碼，按下「複製專屬分享連結」傳給男朋友，他打開就會直接套用你的設定喔！
-            </p>
-
-            <div class="space-y-3 text-xs">
-                <div class="grid grid-cols-3 gap-2">
-                    <div>
-                        <label class="block text-amber-200 mb-1 font-bold">Q1 正解</label>
-                        <select id="set-a1" class="w-full bg-black/50 border border-[#f5c84c]/40 rounded-lg p-2 text-white font-bold">
-                            <option value="A">A. 笑死</option>
-                            <option value="B">B. 超級好笑</option>
-                            <option value="C">C. 我要笑死</option>
-                            <option value="D">D. 好好笑</option>
-                        </select>
-                    </div>
-                    <div>
-                        <label class="block text-amber-200 mb-1 font-bold">Q2 正解</label>
-                        <select id="set-a2" class="w-full bg-black/50 border border-[#f5c84c]/40 rounded-lg p-2 text-white font-bold">
-                            <option value="A">A. 雞腿+鴨胸</option>
-                            <option value="B">B. 鮭魚+豬排</option>
-                            <option value="C">C. 鴨胸+豬排</option>
-                            <option value="D">D. 雞腿+鮭魚</option>
-                        </select>
-                    </div>
-                    <div>
-                        <label class="block text-amber-200 mb-1 font-bold">Q3 正解</label>
-                        <select id="set-a3" class="w-full bg-black/50 border border-[#f5c84c]/40 rounded-lg p-2 text-white font-bold">
-                            <option value="A">A. 9 個</option>
-                            <option value="B">B. 13 個</option>
-                            <option value="C">C. 17 個</option>
-                            <option value="D">D. 11 個</option>
-                        </select>
-                    </div>
-                </div>
-
-                <div>
-                    <label class="block text-amber-200 mb-1 font-bold">第三關「遊戲結束碼」</label>
-                    <input type="text" id="set-code" value="1225" class="w-full bg-black/50 border border-[#f5c84c]/40 rounded-lg p-2 text-white font-bold">
-                </div>
-
-                <div>
-                    <label class="block text-amber-200 mb-1 font-bold">最終翻牌聖誕祝福語</label>
-                    <textarea id="set-blessing" rows="2" class="w-full bg-black/50 border border-[#f5c84c]/40 rounded-lg p-2 text-white">洪丞毅！聖誕快樂！</textarea>
-                </div>
-            </div>
-
-            <div class="space-y-2 pt-2">
-                <button onclick="saveAndCopyLink()" class="w-full py-2.5 rounded-xl btn-gold font-black text-xs shadow-md">
-                    🔗 儲存並複製專屬分享連結
-                </button>
-                <p id="copy-feedback" class="hidden text-center text-[11px] text-emerald-300 font-bold">
-                    ✅ 已複製專屬網址！直接貼給男朋友就可以玩囉！
-                </p>
-            </div>
-        </div>
-    </div>
-
-    <!-- ==================== 彈窗 5：戰利品總覽彈窗 ==================== -->
+    <!-- ==================== 彈窗 4：戰利品總覽彈窗 ==================== -->
     <div id="summary-modal" class="hidden fixed inset-0 z-50 bg-black/85 backdrop-blur-md flex items-center justify-center p-4">
         <div class="bg-gradient-to-b from-[#184436] to-[#0a2119] border-2 border-[#f5c84c] rounded-3xl p-6 max-w-sm w-full text-center space-y-4 shadow-2xl">
             <div class="text-4xl">🏆🎄</div>
@@ -559,10 +494,10 @@
     </div>
 
     <script>
-        /* ==================== 1. 遊戲全域狀態與預設設定 ==================== */
+        /* ==================== 1. 遊戲全域狀態與固定答案設定 ==================== */
         const gameConfig = {
-            a1: 'A',
-            a2: 'A',
+            a1: 'B',
+            a2: 'D',
             a3: 'B',
             code: '1225',
             blessing: '洪丞毅！聖誕快樂！'
@@ -576,21 +511,8 @@
             cardFlipped: false
         };
 
-        // 讀取 URL 參數 (讓女朋友設定好的網址可以直接生效)
-        function initConfigFromURL() {
-            const params = new URLSearchParams(window.location.search);
-            if (params.has('a1')) gameConfig.a1 = params.get('a1').toUpperCase();
-            if (params.has('a2')) gameConfig.a2 = params.get('a2').toUpperCase();
-            if (params.has('a3')) gameConfig.a3 = params.get('a3').toUpperCase();
-            if (params.has('code')) gameConfig.code = params.get('code');
-            if (params.has('msg')) gameConfig.blessing = decodeURIComponent(params.get('msg'));
-
-            // 同步更新設定視窗與最終祝福文字
-            document.getElementById('set-a1').value = gameConfig.a1;
-            document.getElementById('set-a2').value = gameConfig.a2;
-            document.getElementById('set-a3').value = gameConfig.a3;
-            document.getElementById('set-code').value = gameConfig.code;
-            document.getElementById('set-blessing').value = gameConfig.blessing;
+        // 初始化頁面文字
+        function initGameConfig() {
             document.getElementById('final-blessing-display').textContent = gameConfig.blessing;
         }
 
@@ -962,7 +884,7 @@
             goToStage(0);
         }
 
-        /* ==================== 7. 通用提示彈窗與出題者設定面板 ==================== */
+        /* ==================== 7. 通用提示彈窗 ==================== */
         function showToast(icon, title, message) {
             document.getElementById('toast-icon').textContent = icon;
             document.getElementById('toast-title').textContent = title;
@@ -972,45 +894,6 @@
 
         function closeToastModal() {
             document.getElementById('toast-modal').classList.add('hidden');
-        }
-
-        function openSettingsModal() {
-            document.getElementById('copy-feedback').classList.add('hidden');
-            document.getElementById('settings-modal').classList.remove('hidden');
-        }
-
-        function closeSettingsModal() {
-            document.getElementById('settings-modal').classList.add('hidden');
-        }
-
-        function saveAndCopyLink() {
-            const a1 = document.getElementById('set-a1').value;
-            const a2 = document.getElementById('set-a2').value;
-            const a3 = document.getElementById('set-a3').value;
-            const code = document.getElementById('set-code').value.trim() || '1225';
-            const blessing = document.getElementById('set-blessing').value.trim() || gameConfig.blessing;
-
-            // 立即套用到當前頁面
-            gameConfig.a1 = a1;
-            gameConfig.a2 = a2;
-            gameConfig.a3 = a3;
-            gameConfig.code = code;
-            gameConfig.blessing = blessing;
-            document.getElementById('final-blessing-display').textContent = blessing;
-
-            // 組合帶參數的專屬網址
-            const baseUrl = window.location.href.split('?')[0];
-            const shareUrl = `${baseUrl}?a1=${a1}&a2=${a2}&a3=${a3}&code=${encodeURIComponent(code)}&msg=${encodeURIComponent(blessing)}`;
-
-            // 使用兼容性最佳的 execCommand 複製網址
-            const tempInput = document.createElement('input');
-            tempInput.value = shareUrl;
-            document.body.appendChild(tempInput);
-            tempInput.select();
-            document.execCommand('copy');
-            document.body.removeChild(tempInput);
-
-            document.getElementById('copy-feedback').classList.remove('hidden');
         }
 
         /* ==================== 8. 全螢幕雪花背景 Canvas 動畫 ==================== */
@@ -1129,7 +1012,7 @@
 
         // 網頁載入完成初始化
         window.onload = function () {
-            initConfigFromURL();
+            initGameConfig();
             initSnowCanvas();
         };
     </script>
